@@ -147,15 +147,6 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="relative mt-auto flex flex-wrap items-center justify-between gap-5 px-7 pb-7 pt-14 text-[#65705d] md:px-14 lg:px-18">
-        <div className="flex items-center gap-2.5"><span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#e4e9db]"><Icon name="home" className="h-4 w-4" /></span><span className="text-lg font-medium tracking-wide text-[#4a5e43]">{hindi ? 'सहज' : 'sahaj'}<span className="ml-3 border-l border-[#d5dacb] pl-3 text-xs font-normal tracking-normal text-[#6b725f]">{hindi ? 'सबके लिए, सरल।' : 'Simply, for everyone.'}</span></span></div>
-        <div className="flex flex-wrap items-center gap-5 text-xs">
-          <span className="flex items-center gap-2"><span className="flex"><Icon name="left" className="h-6 w-6 rounded-md border border-[#d4d9cb] bg-[#eeeee5] p-1" /><Icon name="right" className="ml-1 h-6 w-6 rounded-md border border-[#d4d9cb] bg-[#eeeee5] p-1" /></span>{hindi ? 'ऐप चुनें' : 'Choose an app'}</span>
-          <span className="flex items-center gap-2"><kbd className="rounded-md border border-[#d4d9cb] bg-[#eeeee5] px-1.5 py-1 text-xs">OK</kbd>{hindi ? 'खोलें' : 'Open'}</span>
-          <span className="hidden items-center gap-2 sm:flex"><kbd className="rounded-md border border-[#d4d9cb] bg-[#eeeee5] px-1.5 py-1 text-xs">esc</kbd>{hindi ? 'वापस जाएँ' : 'Go back'}</span>
-        </div>
-      </footer>
-
       {dialog === 'settings' && <Dialog title={hindi ? 'अपने हिसाब से बनाएँ' : 'Make yourself at home'} close={close}>
         <p className="mb-7 text-sm text-[#65705d]">{hindi ? 'छोटे बदलाव, और भी आसान अनुभव।' : 'Small changes for a simpler experience.'}</p>
         <p className="mb-3 font-medium">{hindi ? 'भाषा / Language' : 'Language / भाषा'}</p>
