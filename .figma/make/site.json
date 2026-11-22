@@ -1,1 +1,10 @@
-{}
+{
+  "description": "An accessible adaptive TV home screen that makes streaming, apps, and everyday digital features easy to find and use for newcomers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
