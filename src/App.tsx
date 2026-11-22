@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type IconName = 'wifi' | 'settings' | 'sun' | 'left' | 'right' | 'up' | 'home' | 'volume' | 'close' | 'check';
 function Icon({ name, className = 'w-6 h-6' }: { name: IconName; className?: string }) {
@@ -23,6 +23,13 @@ const apps = [
   { name: 'लाइव टीवी', en: 'Live TV', description: 'आपके पसंदीदा चैनल, एक जगह', english: 'Your favourite channels, all together', color: '#e0e8d9', ink: '#496145' },
   { name: 'जियोहॉटस्टार', en: 'JioHotstar', description: 'खेल, फ़िल्में और बहुत कुछ', english: 'Sports, movies, and a little more', color: '#e7e7f2', ink: '#474a7b' },
   { name: 'संगीत', en: 'Music', description: 'हर पल के लिए एक धुन', english: 'A melody for every moment', color: '#f1e5d6', ink: '#87613e' },
+];
+
+const themes = [
+  { id: 'ivory', en: 'Warm Ivory', hi: 'हल्का क्रीम', background: '#f7f6ef', surface: '#faf8f2', accent: '#405b36', glow: '#e7ebd9', wash: '#ebe6d9' },
+  { id: 'sage', en: 'Garden Sage', hi: 'शांत हरा', background: '#e8efe5', surface: '#f2f6ef', accent: '#36543e', glow: '#cedfc6', wash: '#e5ecdb' },
+  { id: 'sky', en: 'Quiet Sky', hi: 'खुला आसमान', background: '#e8eff5', surface: '#f2f6fa', accent: '#365772', glow: '#d0e3ef', wash: '#e5e8f2' },
+  { id: 'sand', en: 'Soft Sand', hi: 'नरम सुनहरा', background: '#f2e8db', surface: '#faf4eb', accent: '#725339', glow: '#e8d6bb', wash: '#efdfd2' },
 ];
 
 function AppLogo({ index }: { index: number }) {
@@ -61,7 +68,7 @@ function Dialog({ title, close, children }: { title: string; close: () => void; 
     return () => { document.removeEventListener('keydown', handler); previous?.focus(); };
   }, []);
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#27382c]/35 p-5 backdrop-blur-sm" onClick={close}>
-    <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="dialog-title" onClick={e => e.stopPropagation()} className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[32px] bg-[#faf8f2] p-7 shadow-2xl md:p-10">
+    <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="dialog-title" onClick={e => e.stopPropagation()} className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[32px] bg-[var(--theme-surface)] p-7 shadow-2xl md:p-10">
       <div className="mb-7 flex items-center justify-between gap-4">
         <h2 id="dialog-title" className="text-2xl font-semibold">{title}</h2>
         <button onClick={close} aria-label="Close dialog" className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[#eaece2] focus-visible:ring-2 focus-visible:ring-[#536b4b]"><Icon name="close" /></button>
@@ -77,6 +84,14 @@ export default function App() {
   const [dialog, setDialog] = useState<'settings' | 'wifi' | 'app' | null>(null);
   const [language, setLanguage] = useState(() => { try { return localStorage.getItem('sahaj-language') || 'hi'; } catch { return 'hi'; } });
   const [large, setLarge] = useState(() => { try { return localStorage.getItem('sahaj-large') === 'true'; } catch { return false; } });
+  const [themeId, setThemeId] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sahaj-theme');
+      return themes.some(theme => theme.id === saved) ? saved! : 'ivory';
+    } catch { return 'ivory'; }
+  });
+  const [settingsTab, setSettingsTab] = useState<'theme' | 'general'>('theme');
+  const theme = themes.find(item => item.id === themeId) || themes[0];
   const [channel, setChannel] = useState('डीडी नेशनल');
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
   const settings = useRef<HTMLButtonElement>(null);
@@ -84,6 +99,7 @@ export default function App() {
   useEffect(() => { tiles.current[2]?.focus({ preventScroll: true }); }, []);
   useEffect(() => { const timer = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(timer); }, []);
   useEffect(() => { try { localStorage.setItem('sahaj-language', language); localStorage.setItem('sahaj-large', String(large)); } catch { /* Preferences remain available for this session. */ } }, [language, large]);
+  useEffect(() => { try { localStorage.setItem('sahaj-theme', themeId); } catch { /* Theme remains available for this session. */ } }, [themeId]);
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if (dialog || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(event.key)) return;
@@ -112,9 +128,9 @@ export default function App() {
   const current = apps[selected];
   const close = () => setDialog(null);
   return (
-    <main lang={hindi ? 'hi' : 'en'} className={`relative flex h-dvh flex-col overflow-hidden bg-[#f7f6ef] text-[#344237] selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif" }}>
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full bg-[#e7ebd9]/45 blur-[100px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-12 h-[540px] w-[540px] rounded-full bg-[#ebe6d9]/45 blur-[110px]" />
+    <main lang={hindi ? 'hi' : 'en'} className={`relative flex h-dvh flex-col overflow-hidden text-[#344237] transition-colors duration-300 motion-reduce:transition-none selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif", backgroundColor: theme.background, '--theme-surface': theme.surface, '--theme-accent': theme.accent } as CSSProperties}>
+      <div aria-hidden="true" style={{ backgroundColor: theme.glow }} className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full blur-[100px]" />
+      <div aria-hidden="true" style={{ backgroundColor: theme.wash }} className="pointer-events-none absolute -right-40 top-12 h-[540px] w-[540px] rounded-full blur-[110px]" />
       <header className="relative z-10 grid shrink-0 grid-cols-[1fr_auto_1fr] items-start gap-x-2 px-3 pt-[clamp(12px,4dvh,44px)] md:px-12 lg:px-16">
         <button onClick={() => setDialog('wifi')} className="flex min-h-14 items-center gap-3 justify-self-start rounded-2xl px-3 text-left transition-colors hover:bg-[#e9eddf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]" aria-label={hindi ? 'इंटरनेट की जानकारी' : 'Network information'}>
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e7ecdf] text-[#4f6848]"><Icon name="wifi" className="h-6 w-6" /></span>
@@ -139,7 +155,7 @@ export default function App() {
               <span className={`${large ? 'text-base md:text-xl' : 'text-sm md:text-base'} font-medium`}>{hindi ? app.name : app.en}</span>
               {selected === index && <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#4f6546] text-white"><Icon name="check" className="h-4 w-4" /></span>}
               {selected === index && (
-                <span className="pointer-events-none absolute -bottom-20 left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full bg-[#405b36] text-white shadow-[0_4px_14px_#405b3626]" aria-hidden="true">
+                <span className="pointer-events-none absolute -bottom-20 left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white shadow-[0_4px_14px_#405b3626]" aria-hidden="true">
                   <svg viewBox="0 0 40 40" fill="currentColor" className="h-11 w-11 shrink-0">
                     <path d="M18 5a3 3 0 0 1 4 0l12 12a3 3 0 0 1-4 4l-7-7v19a3 3 0 0 1-6 0V14l-7 7a3 3 0 0 1-4-4Z" />
                   </svg>
@@ -152,10 +168,31 @@ export default function App() {
       </section>
 
       {dialog === 'settings' && <Dialog title={hindi ? 'अपने हिसाब से बनाएँ' : 'Make yourself at home'} close={close}>
-        <p className="mb-7 text-sm text-[#65705d]">{hindi ? 'छोटे बदलाव, और भी आसान अनुभव।' : 'Small changes for a simpler experience.'}</p>
+        <div role="tablist" aria-label={hindi ? 'सेटिंग्स के विकल्प' : 'Settings categories'} className="mb-5 grid grid-cols-2 gap-2 rounded-2xl bg-[#e8ebdf] p-1.5">
+          {(['theme', 'general'] as const).map(tab => (
+            <button key={tab} id={`tab-${tab}`} role="tab" aria-selected={settingsTab === tab} aria-controls={`panel-${tab}`} onClick={() => setSettingsTab(tab)} className={`min-h-11 rounded-xl px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-[#536b4b] ${settingsTab === tab ? 'bg-white text-[#344237] shadow-sm' : 'text-[#54614c]'}`}>
+              {tab === 'theme' ? (hindi ? 'रंग और थीम' : 'Look & feel') : (hindi ? 'भाषा और अक्षर' : 'Language & text')}
+            </button>
+          ))}
+        </div>
+        {settingsTab === 'theme' ? <section role="tabpanel" id="panel-theme" aria-labelledby="tab-theme">
+          <p className="mb-4 text-sm text-[#56634f]">{hindi ? 'जो रंग आँखों को भाए, उसे चुनें।' : 'Choose the colours that feel right for you.'}</p>
+          <div className="grid grid-cols-2 gap-3">
+            {themes.map(option => (
+              <button key={option.id} onClick={() => setThemeId(option.id)} aria-pressed={themeId === option.id} className={`min-h-24 overflow-hidden rounded-2xl border-2 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b] focus-visible:ring-offset-2 ${themeId === option.id ? 'border-[#526b46]' : 'border-[#d3d9cb]'}`} style={{ backgroundColor: option.surface }}>
+                <span aria-hidden="true" className="mb-2 flex h-10 items-center justify-center gap-2 rounded-lg" style={{ backgroundColor: option.background }}>
+                  {[option.accent, '#e0e8d9', '#e7e7f2'].map((color, index) => <span key={index} className="h-5 w-7 rounded-md" style={{ backgroundColor: color }} />)}
+                </span>
+                <span className="flex items-center justify-between gap-1 text-sm font-medium text-[#344237]">{hindi ? option.hi : option.en}{themeId === option.id && <Icon name="check" className="h-5 w-5" />}</span>
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" className="mt-4 text-sm text-[#56634f]">{hindi ? `चुनी हुई थीम: ${theme.hi}` : `Current theme: ${theme.en}`}</p>
+        </section> : <section role="tabpanel" id="panel-general" aria-labelledby="tab-general">
         <p className="mb-3 font-medium">{hindi ? 'भाषा / Language' : 'Language / भाषा'}</p>
         <div className="mb-7 grid grid-cols-2 gap-3">{[['hi', 'हिन्दी'], ['en', 'English']].map(([value, label]) => <button key={value} onClick={() => setLanguage(value)} aria-pressed={language === value} className={`flex min-h-14 items-center justify-between rounded-2xl border px-5 focus-visible:ring-2 focus-visible:ring-[#536b4b] ${language === value ? 'border-[#6f805f] bg-[#e2e9d9]' : 'border-[#d8ddce]'}`}>{label}{language === value && <Icon name="check" className="h-5 w-5" />}</button>)}</div>
         <button onClick={() => setLarge(!large)} aria-pressed={large} className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-[#eceee4] px-5 focus-visible:ring-2 focus-visible:ring-[#536b4b]"><span>{hindi ? 'बड़े अक्षर' : 'Larger app labels'}</span><span className={`flex h-7 w-12 items-center rounded-full p-1 ${large ? 'justify-end bg-[#526b46]' : 'justify-start bg-[#929987]'}`}><span className="h-5 w-5 rounded-full bg-white" /></span></button>
+        </section>}
         <p className="mt-6 text-sm text-[#65705d]">{hindi ? 'आपकी पसंद इस डिवाइस पर सहेजी जाती है।' : 'Your preferences are saved on this device.'}</p>
       </Dialog>}
       {dialog === 'wifi' && <Dialog title={hindi ? 'इंटरनेट की जानकारी' : 'Network information'} close={close}>
