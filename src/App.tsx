@@ -148,9 +148,7 @@ export default function App() {
             </button>
           ))}
         </div>
-        <div className="mt-24 flex shrink-0 items-center justify-center gap-3 text-sm text-[#67705e]">
-          <span className="h-px w-8 bg-[#d4d9c9]" /><span>{hindi ? 'देखने के लिए OK दबाएँ' : 'Press OK to start watching'}</span><span className="h-px w-8 bg-[#d4d9c9]" />
-        </div>
+        <div aria-hidden="true" className="h-24 shrink-0" />
       </section>
 
       {dialog === 'settings' && <Dialog title={hindi ? 'अपने हिसाब से बनाएँ' : 'Make yourself at home'} close={close}>
