@@ -132,17 +132,23 @@ export default function App() {
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
         </div>
-        <div className="mt-12 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+        <div className="mt-12 grid grid-cols-2 items-center gap-x-4 gap-y-24 sm:grid-cols-3 md:grid-cols-5 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
           {apps.map((app, index) => (
             <button key={app.en} ref={el => { tiles.current[index] = el; }} onFocus={() => setSelected(index)} onClick={() => { setSelected(index); setDialog('app'); }} aria-label={`${hindi ? app.name : app.en} — ${hindi ? 'खोलें' : 'Open'}`} aria-pressed={selected === index} style={{ backgroundColor: app.color, color: app.ink }} className={`relative flex min-h-44 min-w-0 flex-col items-center justify-center gap-6 rounded-[25px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#879873] motion-reduce:transition-none md:min-h-48 lg:min-h-52 ${selected === index ? 'z-10 -translate-y-1 border-[#748767] shadow-[0_16px_36px_-12px_#5c71415c] ring-[4px] ring-[#f7f6ef] outline-2 outline-offset-[5px] outline-[#879873] md:scale-x-105 md:scale-y-110' : 'border-transparent hover:-translate-y-1 hover:shadow-md'}`}>
               <AppLogo index={index} />
               <span className={`${large ? 'text-xl' : 'text-base'} font-medium`}>{hindi ? app.name : app.en}</span>
               {selected === index && <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#4f6546] text-white"><Icon name="check" className="h-4 w-4" /></span>}
-              {selected === index && <span className="absolute -bottom-10 left-1/2 hidden -translate-x-1/2 text-[#586d49] md:block"><Icon name="up" className="h-6 w-6" /></span>}
+              {selected === index && (
+                <span className="pointer-events-none absolute -bottom-20 left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full bg-[#405b36] text-white shadow-[0_4px_14px_#405b3626]" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="currentColor" className="h-11 w-11 shrink-0">
+                    <path d="M18 5a3 3 0 0 1 4 0l12 12a3 3 0 0 1-4 4l-7-7v19a3 3 0 0 1-6 0V14l-7 7a3 3 0 0 1-4-4Z" />
+                  </svg>
+                </span>
+              )}
             </button>
           ))}
         </div>
-        <div className="mt-14 flex items-center justify-center gap-3 text-sm text-[#67705e]">
+        <div className="mt-28 flex items-center justify-center gap-3 pb-8 text-sm text-[#67705e]">
           <span className="h-px w-8 bg-[#d4d9c9]" /><span>{hindi ? 'देखने के लिए OK दबाएँ' : 'Press OK to start watching'}</span><span className="h-px w-8 bg-[#d4d9c9]" />
         </div>
       </section>
