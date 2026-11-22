@@ -112,31 +112,31 @@ export default function App() {
   const current = apps[selected];
   const close = () => setDialog(null);
   return (
-    <main lang={hindi ? 'hi' : 'en'} className={`relative flex min-h-screen flex-col overflow-x-hidden bg-[#f7f6ef] text-[#344237] selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif" }}>
+    <main lang={hindi ? 'hi' : 'en'} className={`relative flex h-dvh flex-col overflow-hidden bg-[#f7f6ef] text-[#344237] selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif" }}>
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full bg-[#e7ebd9]/45 blur-[100px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-12 h-[540px] w-[540px] rounded-full bg-[#ebe6d9]/45 blur-[110px]" />
-      <header className="relative z-10 grid grid-cols-2 items-start gap-y-7 px-6 pt-8 md:grid-cols-[1fr_auto_1fr] md:px-12 md:pt-11 lg:px-16">
+      <header className="relative z-10 grid shrink-0 grid-cols-[1fr_auto_1fr] items-start gap-x-2 px-3 pt-[clamp(12px,4dvh,44px)] md:px-12 lg:px-16">
         <button onClick={() => setDialog('wifi')} className="flex min-h-14 items-center gap-3 justify-self-start rounded-2xl px-3 text-left transition-colors hover:bg-[#e9eddf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]" aria-label={hindi ? 'इंटरनेट की जानकारी' : 'Network information'}>
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e7ecdf] text-[#4f6848]"><Icon name="wifi" className="h-6 w-6" /></span>
-          <span className="hidden sm:block"><span className="block font-medium">{hindi ? 'इंटरनेट से जुड़े हैं' : 'Internet connected'}</span><span className="mt-1 flex items-center gap-1.5 text-xs text-[#5a6856]"><span className="h-1.5 w-1.5 rounded-full bg-[#5b774d]" />{hindi ? 'सब ठीक है' : 'All looking good'}</span></span>
+          <span className="hidden lg:block"><span className="block font-medium">{hindi ? 'इंटरनेट से जुड़े हैं' : 'Internet connected'}</span><span className="mt-1 flex items-center gap-1.5 text-xs text-[#5a6856]"><span className="h-1.5 w-1.5 rounded-full bg-[#5b774d]" />{hindi ? 'सब ठीक है' : 'All looking good'}</span></span>
         </button>
-        <section className="order-3 col-span-2 text-center md:order-none md:col-span-1" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
-          <div className="flex items-baseline justify-center gap-4"><span className="text-[76px] font-light leading-[1.15] tracking-[-5px] md:text-[88px] lg:text-[104px]">{time}</span><span className="text-xl font-normal text-[#64705c]">{hindi ? period : hour >= 12 ? 'PM' : 'AM'}</span></div>
-          <p className="mt-3 text-base text-[#626b5c]">{date}</p>
+        <section className="min-w-0 text-center" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
+          <div className="flex items-baseline justify-center gap-2 md:gap-4"><span className="text-[clamp(36px,9dvh,64px)] font-light leading-[1.15] tracking-[-2px] md:text-[clamp(44px,12dvh,104px)]">{time}</span><span className="text-sm font-normal text-[#64705c] md:text-xl">{hindi ? period : hour >= 12 ? 'PM' : 'AM'}</span></div>
+          <p className="mt-1 text-sm text-[#626b5c] md:mt-3 md:text-base">{date}</p>
         </section>
-        <button ref={settings} onClick={() => setDialog('settings')} className="flex min-h-14 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-5 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]"><Icon name="settings" className="h-5 w-5" /><span className="text-sm font-medium">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
+        <button ref={settings} onClick={() => setDialog('settings')} aria-label={hindi ? 'सेटिंग्स' : 'Settings'} className="flex min-h-11 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-3 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b] md:min-h-14 md:px-5"><Icon name="settings" className="h-5 w-5" /><span className="hidden text-sm font-medium sm:block">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
-      <section className="relative z-10 mx-auto mt-12 w-full max-w-[1440px] px-6 md:mt-24 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+      <section className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-3 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
         <div className="text-center" aria-live="polite">
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
         </div>
-        <div className="mt-12 grid grid-cols-2 items-center gap-x-4 gap-y-24 sm:grid-cols-3 md:grid-cols-5 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+        <div className="mt-[clamp(16px,4dvh,48px)] grid shrink-0 grid-cols-3 items-center gap-x-3 gap-y-20 md:grid-cols-5 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
           {apps.map((app, index) => (
-            <button key={app.en} ref={el => { tiles.current[index] = el; }} onFocus={() => setSelected(index)} onClick={() => { setSelected(index); setDialog('app'); }} aria-label={`${hindi ? app.name : app.en} — ${hindi ? 'खोलें' : 'Open'}`} aria-pressed={selected === index} style={{ backgroundColor: app.color, color: app.ink }} className={`relative flex min-h-44 min-w-0 flex-col items-center justify-center gap-6 rounded-[25px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#879873] motion-reduce:transition-none md:min-h-48 lg:min-h-52 ${selected === index ? 'z-10 -translate-y-1 border-[#748767] shadow-[0_16px_36px_-12px_#5c71415c] ring-[4px] ring-[#f7f6ef] outline-2 outline-offset-[5px] outline-[#879873] md:scale-x-105 md:scale-y-110' : 'border-transparent hover:-translate-y-1 hover:shadow-md'}`}>
-              <AppLogo index={index} />
-              <span className={`${large ? 'text-xl' : 'text-base'} font-medium`}>{hindi ? app.name : app.en}</span>
+            <button key={app.en} ref={el => { tiles.current[index] = el; }} onFocus={() => setSelected(index)} onClick={() => { setSelected(index); setDialog('app'); }} aria-label={`${hindi ? app.name : app.en} — ${hindi ? 'खोलें' : 'Open'}`} aria-pressed={selected === index} style={{ backgroundColor: app.color, color: app.ink }} className={`relative flex h-[clamp(96px,17dvh,148px)] min-w-0 flex-col items-center justify-center gap-2 rounded-[20px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#879873] motion-reduce:transition-none md:h-[clamp(112px,26dvh,240px)] md:gap-4 md:rounded-[25px] ${selected === index ? 'z-10 -translate-y-1 border-[#748767] shadow-[0_16px_36px_-12px_#5c71415c] ring-[4px] ring-[#f7f6ef] outline-2 outline-offset-[5px] outline-[#879873] md:scale-x-105 md:scale-y-110' : 'border-transparent hover:-translate-y-1 hover:shadow-md'}`}>
+              <div className="flex h-[clamp(32px,8dvh,80px)] items-center justify-center [&>svg]:max-h-full [&>svg]:max-w-full [&>span]:text-[clamp(36px,9dvh,76px)] [&>div>span:first-child]:text-2xl [&>div>span:last-child]:text-sm md:[&>div>span:first-child]:text-4xl md:[&>div>span:last-child]:text-xl"><AppLogo index={index} /></div>
+              <span className={`${large ? 'text-base md:text-xl' : 'text-sm md:text-base'} font-medium`}>{hindi ? app.name : app.en}</span>
               {selected === index && <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#4f6546] text-white"><Icon name="check" className="h-4 w-4" /></span>}
               {selected === index && (
                 <span className="pointer-events-none absolute -bottom-20 left-1/2 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full bg-[#405b36] text-white shadow-[0_4px_14px_#405b3626]" aria-hidden="true">
@@ -148,7 +148,7 @@ export default function App() {
             </button>
           ))}
         </div>
-        <div className="mt-28 flex items-center justify-center gap-3 pb-8 text-sm text-[#67705e]">
+        <div className="mt-24 flex shrink-0 items-center justify-center gap-3 text-sm text-[#67705e]">
           <span className="h-px w-8 bg-[#d4d9c9]" /><span>{hindi ? 'देखने के लिए OK दबाएँ' : 'Press OK to start watching'}</span><span className="h-px w-8 bg-[#d4d9c9]" />
         </div>
       </section>
