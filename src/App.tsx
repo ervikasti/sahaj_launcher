@@ -42,6 +42,13 @@ function Dialog({ title, close, children }: { title: string; close: () => void; 
     focusables()[0]?.focus();
     const handler = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close();
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        const elements = focusables();
+        const current = elements.indexOf(document.activeElement as HTMLElement);
+        const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+        elements[(current + direction + elements.length) % elements.length]?.focus();
+      }
       if (event.key === 'Tab') {
         const elements = focusables();
         const first = elements[0];
@@ -72,24 +79,32 @@ export default function App() {
   const [large, setLarge] = useState(() => { try { return localStorage.getItem('sahaj-large') === 'true'; } catch { return false; } });
   const [channel, setChannel] = useState('डीडी नेशनल');
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
+  const settings = useRef<HTMLButtonElement>(null);
   const hindi = language === 'hi';
+  useEffect(() => { tiles.current[2]?.focus({ preventScroll: true }); }, []);
   useEffect(() => { const timer = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(timer); }, []);
   useEffect(() => { try { localStorage.setItem('sahaj-language', language); localStorage.setItem('sahaj-large', String(large)); } catch { /* Preferences remain available for this session. */ } }, [language, large]);
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
-      if (dialog || !['ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key)) return;
-      if ((document.activeElement as HTMLElement)?.closest('header, footer')) return;
+      if (dialog || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(event.key)) return;
+      if ((document.activeElement as HTMLElement)?.closest('header, footer')) {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          tiles.current[selected]?.focus({ preventScroll: true });
+        }
+        return;
+      }
       event.preventDefault();
+      if (event.key === 'ArrowUp') { settings.current?.focus(); return; }
+      if (event.key === 'ArrowDown') return;
       if (event.key === 'Enter') { setDialog('app'); return; }
-      setSelected(current => {
-        const next = (current + (event.key === 'ArrowRight' ? 1 : -1) + apps.length) % apps.length;
-        tiles.current[next]?.focus();
-        return next;
-      });
+      const next = (selected + (event.key === 'ArrowRight' ? 1 : -1) + apps.length) % apps.length;
+      setSelected(next);
+      tiles.current[next]?.focus({ preventScroll: true });
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [dialog]);
+  }, [dialog, selected]);
   const time = now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).split(' ')[0];
   const hour = now.getHours();
   const period = hour < 12 ? 'सुबह' : hour < 17 ? 'दोपहर' : hour < 20 ? 'शाम' : 'रात';
@@ -106,7 +121,7 @@ export default function App() {
           <span className="hidden sm:block"><span className="block font-medium">{hindi ? 'इंटरनेट से जुड़े हैं' : 'Internet connected'}</span><span className="mt-1 flex items-center gap-1.5 text-xs text-[#5a6856]"><span className="h-1.5 w-1.5 rounded-full bg-[#5b774d]" />{hindi ? 'सब ठीक है' : 'All looking good'}</span></span>
         </button>
         <div className="absolute left-1/2 top-11 hidden -translate-x-1/2 items-center gap-2 text-sm text-[#6b705f] md:flex"><span className="h-1 w-1 rounded-full bg-[#7f8c70]" />{hindi ? 'थोड़ा ठहरें। अपना समय लें।' : 'Slow down. Make yourself at home.'}</div>
-        <button onClick={() => setDialog('settings')} className="flex min-h-14 items-center gap-3 rounded-full border border-[#dce0d2] px-5 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]"><Icon name="settings" className="h-5 w-5" /><span className="text-sm font-medium">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
+        <button ref={settings} onClick={() => setDialog('settings')} className="flex min-h-14 items-center gap-3 rounded-full border border-[#dce0d2] px-5 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]"><Icon name="settings" className="h-5 w-5" /><span className="text-sm font-medium">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
       <section className="relative mx-auto mt-9 text-center md:mt-10" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
@@ -120,12 +135,13 @@ export default function App() {
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
         </div>
-        <div className="mt-9 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-4 lg:gap-6" role="group" aria-label="Applications">
+        <div className="mt-12 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
           {apps.map((app, index) => (
-            <button key={app.en} ref={el => { tiles.current[index] = el; }} onFocus={() => setSelected(index)} onClick={() => { setSelected(index); setDialog('app'); }} aria-label={`${hindi ? app.name : app.en} — ${hindi ? 'खोलें' : 'Open'}`} aria-pressed={selected === index} style={{ backgroundColor: app.color, color: app.ink }} className={`relative flex min-h-44 min-w-0 flex-col items-center justify-center gap-6 rounded-[25px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#879873] motion-reduce:transition-none md:min-h-48 lg:min-h-52 ${selected === index ? 'z-10 -translate-y-1 border-[#748767] shadow-[0_12px_30px_-12px_#5c71415c] ring-[4px] ring-[#f7f6ef] outline-2 outline-offset-[5px] outline-[#879873]' : 'border-transparent hover:-translate-y-1 hover:shadow-md'}`}>
+            <button key={app.en} ref={el => { tiles.current[index] = el; }} onFocus={() => setSelected(index)} onClick={() => { setSelected(index); setDialog('app'); }} aria-label={`${hindi ? app.name : app.en} — ${hindi ? 'खोलें' : 'Open'}`} aria-pressed={selected === index} style={{ backgroundColor: app.color, color: app.ink }} className={`relative flex min-h-44 min-w-0 flex-col items-center justify-center gap-6 rounded-[25px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#879873] motion-reduce:transition-none md:min-h-48 lg:min-h-52 ${selected === index ? 'z-10 -translate-y-1 border-[#748767] shadow-[0_16px_36px_-12px_#5c71415c] ring-[4px] ring-[#f7f6ef] outline-2 outline-offset-[5px] outline-[#879873] md:scale-x-105 md:scale-y-110' : 'border-transparent hover:-translate-y-1 hover:shadow-md'}`}>
               <AppLogo index={index} />
               <span className={`${large ? 'text-xl' : 'text-base'} font-medium`}>{hindi ? app.name : app.en}</span>
-              {selected === index && <span className="absolute -bottom-11 left-1/2 hidden -translate-x-1/2 text-[#7a8b68] md:block"><Icon name="up" className="h-6 w-6" /></span>}
+              {selected === index && <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#4f6546] text-white"><Icon name="check" className="h-4 w-4" /></span>}
+              {selected === index && <span className="absolute -bottom-10 left-1/2 hidden -translate-x-1/2 text-[#586d49] md:block"><Icon name="up" className="h-6 w-6" /></span>}
             </button>
           ))}
         </div>
