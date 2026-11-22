@@ -115,22 +115,19 @@ export default function App() {
     <main lang={hindi ? 'hi' : 'en'} className={`relative flex min-h-screen flex-col overflow-x-hidden bg-[#f7f6ef] text-[#344237] selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif" }}>
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full bg-[#e7ebd9]/45 blur-[100px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-12 h-[540px] w-[540px] rounded-full bg-[#ebe6d9]/45 blur-[110px]" />
-      <header className="relative z-10 flex items-start justify-between px-6 pt-8 md:px-12 md:pt-11 lg:px-16">
-        <button onClick={() => setDialog('wifi')} className="flex min-h-14 items-center gap-3 rounded-2xl px-3 text-left transition-colors hover:bg-[#e9eddf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]" aria-label={hindi ? 'इंटरनेट की जानकारी' : 'Network information'}>
+      <header className="relative z-10 grid grid-cols-2 items-start gap-y-7 px-6 pt-8 md:grid-cols-[1fr_auto_1fr] md:px-12 md:pt-11 lg:px-16">
+        <button onClick={() => setDialog('wifi')} className="flex min-h-14 items-center gap-3 justify-self-start rounded-2xl px-3 text-left transition-colors hover:bg-[#e9eddf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]" aria-label={hindi ? 'इंटरनेट की जानकारी' : 'Network information'}>
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e7ecdf] text-[#4f6848]"><Icon name="wifi" className="h-6 w-6" /></span>
           <span className="hidden sm:block"><span className="block font-medium">{hindi ? 'इंटरनेट से जुड़े हैं' : 'Internet connected'}</span><span className="mt-1 flex items-center gap-1.5 text-xs text-[#5a6856]"><span className="h-1.5 w-1.5 rounded-full bg-[#5b774d]" />{hindi ? 'सब ठीक है' : 'All looking good'}</span></span>
         </button>
-        <div className="absolute left-1/2 top-11 hidden -translate-x-1/2 items-center gap-2 text-sm text-[#6b705f] md:flex"><span className="h-1 w-1 rounded-full bg-[#7f8c70]" />{hindi ? 'थोड़ा ठहरें। अपना समय लें।' : 'Slow down. Make yourself at home.'}</div>
-        <button ref={settings} onClick={() => setDialog('settings')} className="flex min-h-14 items-center gap-3 rounded-full border border-[#dce0d2] px-5 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]"><Icon name="settings" className="h-5 w-5" /><span className="text-sm font-medium">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
+        <section className="order-3 col-span-2 text-center md:order-none md:col-span-1" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
+          <div className="flex items-baseline justify-center gap-4"><span className="text-[76px] font-light leading-[1.15] tracking-[-5px] md:text-[88px] lg:text-[104px]">{time}</span><span className="text-xl font-normal text-[#64705c]">{hindi ? period : hour >= 12 ? 'PM' : 'AM'}</span></div>
+          <p className="mt-3 text-base text-[#626b5c]">{date}</p>
+        </section>
+        <button ref={settings} onClick={() => setDialog('settings')} className="flex min-h-14 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-5 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]"><Icon name="settings" className="h-5 w-5" /><span className="text-sm font-medium">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
-      <section className="relative mx-auto mt-9 text-center md:mt-10" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
-        <div className="mb-2 flex items-center justify-center gap-2 text-[#777050]"><Icon name="sun" className="h-5 w-5" /><span className="text-sm">{hindi ? 'आपका अपना घर' : 'Your own little home'}</span></div>
-        <div className="flex items-baseline justify-center gap-4"><span className="text-[76px] font-light leading-[1.15] tracking-[-5px] md:text-[104px]">{time}</span><span className="text-xl font-normal text-[#64705c]">{hindi ? period : hour >= 12 ? 'PM' : 'AM'}</span></div>
-        <p className="mt-3 text-base text-[#626b5c]">{date}</p>
-      </section>
-
-      <section className="relative z-10 mx-auto mt-12 w-full max-w-[1440px] px-6 md:mt-14 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+      <section className="relative z-10 mx-auto mt-12 w-full max-w-[1440px] px-6 md:mt-24 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
         <div className="text-center" aria-live="polite">
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
