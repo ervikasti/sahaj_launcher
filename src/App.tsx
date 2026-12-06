@@ -20,10 +20,9 @@ function Icon({ name, className = 'w-6 h-6' }: { name: IconName; className?: str
 const apps = [
   { name: 'यूट्यूब', en: 'YouTube', description: 'अपनी पसंद के वीडियो देखें', english: 'Watch something you love', color: '#faeeeb', ink: '#b4372b' },
   { name: 'नेटफ्लिक्स', en: 'Netflix', description: 'फ़िल्मों और कहानियों की दुनिया', english: 'A world of films and stories', color: '#eee9e3', ink: '#bd2636' },
-  { name: 'लाइव टीवी', en: 'Live TV', description: 'आपके पसंदीदा चैनल, एक जगह', english: 'Your favourite channels, all together', color: '#e0e8d9', ink: '#496145' },
   { name: 'जियोहॉटस्टार', en: 'JioHotstar', description: 'खेल, फ़िल्में और बहुत कुछ', english: 'Sports, movies, and a little more', color: '#e7e7f2', ink: '#474a7b' },
-  { name: 'संगीत', en: 'Music', description: 'हर पल के लिए एक धुन', english: 'A melody for every moment', color: '#f1e5d6', ink: '#87613e' },
 ];
+const defaultAppIndex = 1;
 
 const themes = [
   { id: 'ivory', en: 'Warm Ivory', hi: 'हल्का क्रीम', background: '#f7f6ef', surface: '#faf8f2', accent: '#405b36', glow: '#e7ebd9', wash: '#ebe6d9' },
@@ -35,9 +34,7 @@ const themes = [
 function AppLogo({ index }: { index: number }) {
   if (index === 0) return <svg viewBox="0 0 100 70" className="h-14 w-20 shrink-0" aria-hidden="true"><rect x="4" y="5" width="92" height="60" rx="19" fill="#d54b3f" /><path d="m42 22 25 13-25 14Z" fill="#fffaf3" /></svg>;
   if (index === 1) return <span aria-hidden="true" className="font-sans text-[76px] font-black leading-none tracking-[-9px] text-[#bd2636]">N</span>;
-  if (index === 2) return <svg viewBox="0 0 90 80" className="h-20 w-24 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="m31 6 14 14L60 6" /><rect x="9" y="22" width="72" height="48" rx="12" /><path d="m38 35 19 11-19 11Z" fill="currentColor" stroke="none" /><path d="M33 77h24" /></svg>;
-  if (index === 3) return <div aria-hidden="true" className="flex flex-col items-center text-[#424774]"><span className="text-[44px] leading-none">✦</span><span className="mt-1 text-xl font-bold tracking-tight">JioHotstar</span></div>;
-  return <svg viewBox="0 0 80 80" className="h-19 w-19 shrink-0" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true"><path d="M30 54V20l31-7v34M30 30l31-7" /><ellipse cx="21" cy="56" rx="9" ry="7" fill="currentColor" /><ellipse cx="52" cy="49" rx="9" ry="7" fill="currentColor" /></svg>;
+  return <div aria-hidden="true" className="flex flex-col items-center text-[#424774]"><span className="text-[44px] leading-none">✦</span><span className="mt-1 text-xl font-bold tracking-tight">JioHotstar</span></div>;
 }
 
 function Dialog({ title, close, children }: { title: string; close: () => void; children: React.ReactNode }) {
@@ -79,7 +76,7 @@ function Dialog({ title, close, children }: { title: string; close: () => void; 
 }
 
 export default function App() {
-  const [selected, setSelected] = useState(2);
+  const [selected, setSelected] = useState(defaultAppIndex);
   const [now, setNow] = useState(new Date());
   const [dialog, setDialog] = useState<'settings' | 'wifi' | 'app' | null>(null);
   const [language, setLanguage] = useState(() => { try { return localStorage.getItem('sahaj-language') || 'hi'; } catch { return 'hi'; } });
@@ -92,11 +89,10 @@ export default function App() {
   });
   const [settingsTab, setSettingsTab] = useState<'theme' | 'general'>('theme');
   const theme = themes.find(item => item.id === themeId) || themes[0];
-  const [channel, setChannel] = useState('डीडी नेशनल');
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
   const settings = useRef<HTMLButtonElement>(null);
   const hindi = language === 'hi';
-  useEffect(() => { tiles.current[2]?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { tiles.current[defaultAppIndex]?.focus({ preventScroll: true }); }, []);
   useEffect(() => { const timer = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(timer); }, []);
   useEffect(() => { try { localStorage.setItem('sahaj-language', language); localStorage.setItem('sahaj-large', String(large)); } catch { /* Preferences remain available for this session. */ } }, [language, large]);
   useEffect(() => { try { localStorage.setItem('sahaj-theme', themeId); } catch { /* Theme remains available for this session. */ } }, [themeId]);
@@ -148,7 +144,7 @@ export default function App() {
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
         </div>
-        <div className="mt-[clamp(16px,4dvh,48px)] grid shrink-0 grid-cols-3 items-center gap-x-3 gap-y-20 md:grid-cols-5 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+        <div className="mx-auto mt-[clamp(16px,4dvh,48px)] grid w-full max-w-4xl shrink-0 grid-cols-3 items-center gap-3 md:gap-5 lg:gap-7" role="group" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
           {apps.map((app, index) => (
             <button key={app.en} ref={el => { tiles.current[index] = el; }} onFocus={() => setSelected(index)} onClick={() => { setSelected(index); setDialog('app'); }} aria-label={`${hindi ? app.name : app.en} — ${hindi ? 'खोलें' : 'Open'}`} aria-pressed={selected === index} style={{ backgroundColor: app.color, color: app.ink }} className={`relative flex h-[clamp(96px,17dvh,148px)] min-w-0 flex-col items-center justify-center gap-2 rounded-[20px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#879873] motion-reduce:transition-none md:h-[clamp(112px,26dvh,240px)] md:gap-4 md:rounded-[25px] ${selected === index ? 'z-10 -translate-y-1 border-[#748767] shadow-[0_16px_36px_-12px_#5c71415c] ring-[4px] ring-[#f7f6ef] outline-2 outline-offset-[5px] outline-[#879873] md:scale-x-105 md:scale-y-110' : 'border-transparent hover:-translate-y-1 hover:shadow-md'}`}>
               <div className="flex h-[clamp(32px,8dvh,80px)] items-center justify-center [&>svg]:max-h-full [&>svg]:max-w-full [&>span]:text-[clamp(36px,9dvh,76px)] [&>div>span:first-child]:text-2xl [&>div>span:last-child]:text-sm md:[&>div>span:first-child]:text-4xl md:[&>div>span:last-child]:text-xl"><AppLogo index={index} /></div>
@@ -201,8 +197,7 @@ export default function App() {
       </Dialog>}
       {dialog === 'app' && <Dialog title={hindi ? current.name : current.en} close={close}>
         <div className="flex flex-col items-center rounded-2xl p-8" style={{ backgroundColor: current.color, color: current.ink }}><AppLogo index={selected} /><p className="mt-5 font-medium">{hindi ? current.description : current.english}</p></div>
-        {selected === 2 && <div className="mt-6"><p className="mb-3 font-medium">{hindi ? 'चैनल चुनें' : 'Choose a channel'}</p><div className="grid grid-cols-2 gap-3">{['डीडी नेशनल', 'डीडी न्यूज़', 'डीडी भारती', 'डीडी किसान'].map(item => <button key={item} onClick={() => setChannel(item)} aria-pressed={channel === item} className={`min-h-12 rounded-xl border px-3 focus-visible:ring-2 focus-visible:ring-[#536b4b] ${channel === item ? 'border-[#6f805f] bg-[#e2e9d9]' : 'border-[#d8ddce]'}`}>{item}</button>)}</div><p aria-live="polite" className="mt-4 text-sm text-[#58664f]">{hindi ? `चुना गया चैनल: ${channel}` : `Selected channel: ${channel}`}</p></div>}
-        <p className="mt-6 text-sm leading-relaxed text-[#65705d]">{hindi ? 'यह एक प्रीव्यू है। असली टीवी पर यहाँ ऐप खुलेगा। वीडियो या लाइव चैनल इस डेमो में नहीं चलाए जाते।' : 'This is a preview. On a real TV, your app would open here. Videos and live channels are not streamed in this demo.'}</p>
+        <p className="mt-6 text-sm leading-relaxed text-[#65705d]">{hindi ? 'यह एक प्रीव्यू है। असली टीवी पर यहाँ ऐप खुलेगा। इस डेमो में वीडियो नहीं चलाए जाते।' : 'This is a preview. On a real TV, your app would open here. This demo does not play videos.'}</p>
         <button onClick={close} className="mt-6 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#4f6546] px-5 text-white focus-visible:ring-2 focus-visible:ring-[#536b4b] focus-visible:ring-offset-2"><Icon name="home" className="h-5 w-5" />{hindi ? 'होम पर वापस जाएँ' : 'Back to home'}</button>
       </Dialog>}
     </main>
