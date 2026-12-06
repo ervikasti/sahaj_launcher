@@ -124,7 +124,7 @@ export default function App() {
   const current = apps[selected];
   const close = () => setDialog(null);
   return (
-    <main lang={hindi ? 'hi' : 'en'} className={`relative flex h-dvh flex-col overflow-hidden text-[#344237] transition-colors duration-300 motion-reduce:transition-none selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif", backgroundColor: theme.background, '--theme-surface': theme.surface, '--theme-accent': theme.accent } as CSSProperties}>
+    <main lang={hindi ? 'hi' : 'en'} className={`relative flex min-h-dvh flex-col overflow-x-clip text-[#344237] transition-colors duration-300 motion-reduce:transition-none selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif", backgroundColor: theme.background, '--theme-surface': theme.surface, '--theme-accent': theme.accent } as CSSProperties}>
       <div aria-hidden="true" style={{ backgroundColor: theme.glow }} className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full blur-[100px]" />
       <div aria-hidden="true" style={{ backgroundColor: theme.wash }} className="pointer-events-none absolute -right-40 top-12 h-[540px] w-[540px] rounded-full blur-[110px]" />
       <header className="relative z-10 grid shrink-0 grid-cols-[1fr_auto_1fr] items-start gap-x-2 px-3 pt-[clamp(12px,4dvh,44px)] md:px-12 lg:px-16">
@@ -139,7 +139,8 @@ export default function App() {
         <button ref={settings} onClick={() => setDialog('settings')} aria-label={hindi ? 'सेटिंग्स' : 'Settings'} className="flex min-h-11 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-3 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b] md:min-h-14 md:px-5"><Icon name="settings" className="h-5 w-5" /><span className="hidden text-sm font-medium sm:block">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
-      <section className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-3 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+      <div className="relative z-10 grid flex-1 gap-5 px-5 pb-5 pt-4 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(260px,22vw)] lg:gap-8 lg:px-16">
+      <section className="mx-auto flex min-w-0 w-full max-w-[1440px] flex-col justify-center py-3" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
         <div className="text-center" aria-live="polite">
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
@@ -162,6 +163,34 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-24 shrink-0" />
       </section>
+      <aside aria-labelledby="panchang-title" className="flex min-w-0 select-none flex-col justify-between gap-4 rounded-[24px] border border-[#934429] bg-[#6b210f] p-4 text-sm text-[#fff0e5] lg:p-5">
+        <div>
+          <h2 id="panchang-title" className="font-semibold text-[#f5cbb3]">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
+          <p className="mt-2 text-2xl font-semibold text-[#ffbd62]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
+          <p className="text-[#f5cbb3]">{hindi ? '7 दिस॰, रात्रि 2:22 तक' : 'Until 2:22 AM, 7 Dec'}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 border-y border-[#a75a3a] py-3">
+          <div><span className="block text-[#f5cbb3]">{hindi ? 'सूर्योदय' : 'Sunrise'}</span><strong>{hindi ? 'प्रातः 6:59' : '6:59 AM'}</strong></div>
+          <div><span className="block text-[#f5cbb3]">{hindi ? 'सूर्यास्त' : 'Sunset'}</span><strong>{hindi ? 'सायं 5:24' : '5:24 PM'}</strong></div>
+        </div>
+        <dl className="grid grid-cols-2 gap-x-2 gap-y-3">
+          {[
+            ['वार', 'रविवार', '', 'Weekday', 'Sunday', ''],
+            ['नक्षत्र', 'स्वाति', 'दोपहर 1:38 तक', 'Nakshatra', 'Swati', 'Until 1:38 PM'],
+            ['योग', 'शोभन', 'प्रातः 7:41 तक', 'Yoga', 'Shobhana', 'Until 7:41 AM'],
+            ['करण', 'गर', 'दोपहर 1:34 तक', 'Karana', 'Gara', 'Until 1:34 PM'],
+          ].map(([label, value, end, enLabel, enValue, enEnd]) => <div key={label}>
+            <dt className="text-[#f5cbb3]">{hindi ? label : enLabel}</dt>
+            <dd><strong className="block">{hindi ? value : enValue}</strong><span className="text-[#f5cbb3]">{hindi ? end : enEnd}</span></dd>
+          </div>)}
+        </dl>
+        <dl className="grid gap-2">
+          <div className="rounded-xl bg-[#663722] p-2.5"><dt className="font-semibold">{hindi ? 'अभिजीत मुहूर्त · शुभ' : 'Abhijit Muhurat · Auspicious'}</dt><dd>{hindi ? '11:51 प्रातः – 12:32 दोपहर' : '11:51 AM – 12:32 PM'}</dd></div>
+          <div className="rounded-xl bg-[#80311f] p-2.5"><dt className="font-semibold">{hindi ? 'राहु काल · अशुभ' : 'Rahu Kaal · Inauspicious'}</dt><dd>{hindi ? '4:06 – 5:24 सायं' : '4:06 – 5:24 PM'}</dd></div>
+        </dl>
+        <p className="text-[#f5cbb3]">{hindi ? 'संदर्भ नमूना · समय स्थान पर निर्भर करते हैं।' : 'Reference snapshot · Timings vary by location.'}</p>
+      </aside>
+      </div>
 
       {dialog === 'settings' && <Dialog title={hindi ? 'अपने हिसाब से बनाएँ' : 'Make yourself at home'} close={close}>
         <div role="tablist" aria-label={hindi ? 'सेटिंग्स के विकल्प' : 'Settings categories'} className="mb-5 grid grid-cols-2 gap-2 rounded-2xl bg-[#e8ebdf] p-1.5">
