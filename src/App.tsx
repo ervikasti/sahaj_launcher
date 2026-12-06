@@ -75,39 +75,6 @@ function Dialog({ title, close, children }: { title: string; close: () => void; 
   </div>;
 }
 
-function Panchang({ hindi }: { hindi: boolean }) {
-  const details = [
-    ['वार', 'रविवार', '', 'Weekday', 'Sunday', ''],
-    ['नक्षत्र', 'स्वाति', 'दोपहर 1:38 तक', 'Nakshatra', 'Swati', 'Until 1:38 PM'],
-    ['योग', 'शोभन', 'प्रातः 7:41 तक', 'Yoga', 'Shobhana', 'Until 7:41 AM'],
-    ['करण', 'गर', 'दोपहर 1:34 तक', 'Karana', 'Gara', 'Until 1:34 PM'],
-  ];
-  return <aside aria-labelledby="panchang-title" className="w-full min-w-0 select-none rounded-2xl border border-[#934429] bg-[#6b210f] p-3 text-sm text-[#fff0e5] sm:p-4">
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-[#f5cbb3]">
-      <h2 id="panchang-title" className="font-semibold">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
-      <span>{hindi ? 'संदर्भ नमूना' : 'Reference snapshot'}</span>
-    </div>
-    <p className="mt-1 text-xl font-semibold text-[#ffbd62]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
-    <p className="text-[#f5cbb3]">{hindi ? '7 दिस॰, रात्रि 2:22 तक' : 'Until 2:22 AM, 7 Dec'}</p>
-    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-medium">
-      <span>{hindi ? 'सूर्योदय 6:59 प्रातः' : 'Sunrise 6:59 AM'}</span>
-      <span>{hindi ? 'सूर्यास्त 5:24 सायं' : 'Sunset 5:24 PM'}</span>
-    </div>
-    <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#934429] bg-[#934429] sm:grid-cols-4">
-      {details.map(([label, value, end, enLabel, enValue, enEnd]) => <div key={label} className="bg-[#6b210f] px-2 py-2">
-        <dt className="text-[#f5cbb3]">{hindi ? label : enLabel}</dt>
-        <dd className="font-semibold">{hindi ? value : enValue}</dd>
-        <dd className="text-[#f5cbb3]">{hindi ? end : enEnd}</dd>
-      </div>)}
-    </dl>
-    <dl className="mt-2 grid gap-2 min-[420px]:grid-cols-2">
-      <div className="rounded-lg bg-[#663722] px-2 py-2"><dt className="font-semibold">{hindi ? 'अभिजीत मुहूर्त · शुभ' : 'Abhijit Muhurat · Auspicious'}</dt><dd>{hindi ? '11:51 प्रातः – 12:32 दोपहर' : '11:51 AM – 12:32 PM'}</dd></div>
-      <div className="rounded-lg bg-[#80311f] px-2 py-2"><dt className="font-semibold">{hindi ? 'राहु काल · अशुभ' : 'Rahu Kaal · Inauspicious'}</dt><dd>{hindi ? '4:06 – 5:24 सायं' : '4:06 – 5:24 PM'}</dd></div>
-    </dl>
-    <p className="mt-2 text-[#f5cbb3]">{hindi ? 'पंचांग के समय स्थान पर निर्भर करते हैं।' : 'Panchang timings depend on location.'}</p>
-  </aside>;
-}
-
 export default function App() {
   const [selected, setSelected] = useState(defaultAppIndex);
   const [now, setNow] = useState(new Date());
@@ -157,23 +124,22 @@ export default function App() {
   const current = apps[selected];
   const close = () => setDialog(null);
   return (
-    <main lang={hindi ? 'hi' : 'en'} className={`relative flex min-h-dvh flex-col overflow-x-clip text-[#344237] transition-colors duration-300 motion-reduce:transition-none selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif", backgroundColor: theme.background, '--theme-surface': theme.surface, '--theme-accent': theme.accent } as CSSProperties}>
+    <main lang={hindi ? 'hi' : 'en'} className={`relative flex h-dvh flex-col overflow-hidden text-[#344237] transition-colors duration-300 motion-reduce:transition-none selection:bg-[#dce5d4] ${large ? 'text-lg' : 'text-base'}`} style={{ fontFamily: "'DM Sans', 'Noto Sans Devanagari', sans-serif", backgroundColor: theme.background, '--theme-surface': theme.surface, '--theme-accent': theme.accent } as CSSProperties}>
       <div aria-hidden="true" style={{ backgroundColor: theme.glow }} className="pointer-events-none absolute -left-40 top-1/3 h-[460px] w-[460px] rounded-full blur-[100px]" />
       <div aria-hidden="true" style={{ backgroundColor: theme.wash }} className="pointer-events-none absolute -right-40 top-12 h-[540px] w-[540px] rounded-full blur-[110px]" />
-      <header className="relative z-10 grid shrink-0 grid-cols-[1fr_auto_1fr] items-start gap-x-2 gap-y-4 px-3 pt-[clamp(12px,4dvh,44px)] md:px-12 lg:grid-cols-[1fr_auto_minmax(0,420px)_auto] lg:gap-x-5 lg:px-10 xl:px-16">
+      <header className="relative z-10 grid shrink-0 grid-cols-[1fr_auto_1fr] items-start gap-x-2 px-3 pt-[clamp(12px,4dvh,44px)] md:px-12 lg:px-16">
         <button onClick={() => setDialog('wifi')} className="flex min-h-14 items-center gap-3 justify-self-start rounded-2xl px-3 text-left transition-colors hover:bg-[#e9eddf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b]" aria-label={hindi ? 'इंटरनेट की जानकारी' : 'Network information'}>
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e7ecdf] text-[#4f6848]"><Icon name="wifi" className="h-6 w-6" /></span>
           <span className="hidden lg:block"><span className="block font-medium">{hindi ? 'इंटरनेट से जुड़े हैं' : 'Internet connected'}</span><span className="mt-1 flex items-center gap-1.5 text-xs text-[#5a6856]"><span className="h-1.5 w-1.5 rounded-full bg-[#5b774d]" />{hindi ? 'सब ठीक है' : 'All looking good'}</span></span>
         </button>
-        <section className="min-w-0 select-none text-center lg:self-center" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
+        <section className="min-w-0 text-center" aria-label={hindi ? 'दिन और समय' : 'Date and time'}>
           <div className="flex items-baseline justify-center gap-2 md:gap-4"><span className="text-[clamp(36px,9dvh,64px)] font-light leading-[1.15] tracking-[-2px] md:text-[clamp(44px,12dvh,104px)]">{time}</span><span className="text-sm font-normal text-[#64705c] md:text-xl">{hindi ? period : hour >= 12 ? 'PM' : 'AM'}</span></div>
           <p className="mt-1 text-sm text-[#626b5c] md:mt-3 md:text-base">{date}</p>
         </section>
-        <div className="col-span-full col-start-1 row-start-2 mx-auto w-full max-w-xl lg:col-span-1 lg:col-start-3 lg:row-start-1"><Panchang hindi={hindi} /></div>
         <button ref={settings} onClick={() => setDialog('settings')} aria-label={hindi ? 'सेटिंग्स' : 'Settings'} className="flex min-h-11 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-3 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b] md:min-h-14 md:px-5"><Icon name="settings" className="h-5 w-5" /><span className="hidden text-sm font-medium sm:block">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
-      <section className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pb-3 pt-6 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+      <section className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-3 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
         <div className="text-center" aria-live="polite">
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
