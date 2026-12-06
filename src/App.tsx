@@ -164,8 +164,7 @@ export default function App() {
       </section>
       <aside aria-labelledby="panchang-title" style={{ borderColor: theme.glow, '--panchang-tint': theme.glow, '--panchang-wash': theme.wash } as CSSProperties} className="relative z-10 grid w-full shrink-0 select-none items-center gap-4 border-t bg-[var(--theme-surface)] px-5 py-4 text-sm sm:grid-cols-2 md:px-12 lg:grid-cols-[1.1fr_0.85fr_1fr_1.6fr] lg:gap-5 lg:px-10 xl:px-16">
         <div>
-          <h2 id="panchang-title" className="inline-block rounded-full bg-[var(--panchang-tint)] px-3 py-1 font-semibold text-[var(--theme-accent)]">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
-          <p className="mt-1.5 text-xl font-semibold text-[var(--theme-accent)]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
+          <h2 id="panchang-title" className="mb-1 text-2xl font-semibold text-[var(--theme-accent)] xl:text-[28px]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</h2>
           <p className="text-[#56634f]">{hindi ? '7 दिस॰, रात्रि 2:22 तक' : 'Until 2:22 AM, 7 Dec'}</p>
         </div>
         <div className="grid grid-cols-2 gap-2 border-[var(--panchang-tint)] lg:border-l lg:pl-4">
