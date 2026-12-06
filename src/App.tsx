@@ -163,32 +163,30 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-24 shrink-0" />
       </section>
-      <aside aria-labelledby="panchang-title" className="flex min-w-0 select-none flex-col justify-between gap-4 rounded-[24px] border border-[#934429] bg-[#6b210f] p-4 text-sm text-[#fff0e5] lg:rounded-r-none lg:border-r-0 lg:p-5">
+      <aside aria-labelledby="panchang-title" style={{ borderColor: theme.glow, '--panchang-tint': theme.glow, '--panchang-wash': theme.wash } as CSSProperties} className="flex min-w-0 select-none flex-col justify-between gap-4 rounded-[24px] border bg-[var(--theme-surface)] p-4 text-sm lg:rounded-r-none lg:border-r-0 lg:p-5">
         <div>
-          <h2 id="panchang-title" className="font-semibold text-[#f5cbb3]">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
-          <p className="mt-2 text-2xl font-semibold text-[#ffbd62]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
-          <p className="text-[#f5cbb3]">{hindi ? '7 दिस॰, रात्रि 2:22 तक' : 'Until 2:22 AM, 7 Dec'}</p>
+          <h2 id="panchang-title" className="inline-block rounded-full bg-[var(--panchang-tint)] px-3 py-1 font-semibold text-[var(--theme-accent)]">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
+          <p className="mt-3 text-2xl font-semibold text-[var(--theme-accent)]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
+          <p className="text-[#56634f]">{hindi ? '7 दिस॰, रात्रि 2:22 तक' : 'Until 2:22 AM, 7 Dec'}</p>
         </div>
-        <div className="grid grid-cols-2 gap-2 border-y border-[#a75a3a] py-3">
-          <div><span className="block text-[#f5cbb3]">{hindi ? 'सूर्योदय' : 'Sunrise'}</span><strong>{hindi ? 'प्रातः 6:59' : '6:59 AM'}</strong></div>
-          <div><span className="block text-[#f5cbb3]">{hindi ? 'सूर्यास्त' : 'Sunset'}</span><strong>{hindi ? 'सायं 5:24' : '5:24 PM'}</strong></div>
+        <div className="grid grid-cols-2 gap-2 border-y border-[var(--panchang-tint)] py-3">
+          <div><span className="block text-[#56634f]">{hindi ? 'सूर्योदय' : 'Sunrise'}</span><strong>{hindi ? 'प्रातः 6:59' : '6:59 AM'}</strong></div>
+          <div><span className="block text-[#56634f]">{hindi ? 'सूर्यास्त' : 'Sunset'}</span><strong>{hindi ? 'सायं 5:24' : '5:24 PM'}</strong></div>
         </div>
         <dl className="grid grid-cols-2 gap-x-2 gap-y-3">
           {[
             ['वार', 'रविवार', '', 'Weekday', 'Sunday', ''],
             ['नक्षत्र', 'स्वाति', 'दोपहर 1:38 तक', 'Nakshatra', 'Swati', 'Until 1:38 PM'],
-            ['योग', 'शोभन', 'प्रातः 7:41 तक', 'Yoga', 'Shobhana', 'Until 7:41 AM'],
-            ['करण', 'गर', 'दोपहर 1:34 तक', 'Karana', 'Gara', 'Until 1:34 PM'],
           ].map(([label, value, end, enLabel, enValue, enEnd]) => <div key={label}>
-            <dt className="text-[#f5cbb3]">{hindi ? label : enLabel}</dt>
-            <dd><strong className="block">{hindi ? value : enValue}</strong><span className="text-[#f5cbb3]">{hindi ? end : enEnd}</span></dd>
+            <dt className="text-[#56634f]">{hindi ? label : enLabel}</dt>
+            <dd><strong className="block">{hindi ? value : enValue}</strong><span className="text-[#56634f]">{hindi ? end : enEnd}</span></dd>
           </div>)}
         </dl>
         <dl className="grid gap-2">
-          <div className="rounded-xl bg-[#663722] p-2.5"><dt className="font-semibold">{hindi ? 'अभिजीत मुहूर्त · शुभ' : 'Abhijit Muhurat · Auspicious'}</dt><dd>{hindi ? '11:51 प्रातः – 12:32 दोपहर' : '11:51 AM – 12:32 PM'}</dd></div>
-          <div className="rounded-xl bg-[#80311f] p-2.5"><dt className="font-semibold">{hindi ? 'राहु काल · अशुभ' : 'Rahu Kaal · Inauspicious'}</dt><dd>{hindi ? '4:06 – 5:24 सायं' : '4:06 – 5:24 PM'}</dd></div>
+          <div className="rounded-xl bg-[var(--panchang-tint)] p-2.5"><dt className="font-semibold">{hindi ? 'अभिजीत मुहूर्त · शुभ' : 'Abhijit Muhurat · Auspicious'}</dt><dd>{hindi ? '11:51 प्रातः – 12:32 दोपहर' : '11:51 AM – 12:32 PM'}</dd></div>
+          <div className="rounded-xl bg-[var(--panchang-wash)] p-2.5"><dt className="font-semibold">{hindi ? 'राहु काल · अशुभ' : 'Rahu Kaal · Inauspicious'}</dt><dd>{hindi ? '4:06 – 5:24 सायं' : '4:06 – 5:24 PM'}</dd></div>
         </dl>
-        <p className="text-[#f5cbb3]">{hindi ? 'संदर्भ नमूना · समय स्थान पर निर्भर करते हैं।' : 'Reference snapshot · Timings vary by location.'}</p>
+        <p className="text-[#56634f]">{hindi ? 'संदर्भ नमूना · समय स्थान पर निर्भर करते हैं।' : 'Reference snapshot · Timings vary by location.'}</p>
       </aside>
       </div>
 
