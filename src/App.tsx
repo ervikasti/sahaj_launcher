@@ -139,8 +139,7 @@ export default function App() {
         <button ref={settings} onClick={() => setDialog('settings')} aria-label={hindi ? 'सेटिंग्स' : 'Settings'} className="flex min-h-11 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-3 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b] md:min-h-14 md:px-5"><Icon name="settings" className="h-5 w-5" /><span className="hidden text-sm font-medium sm:block">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
-      <div className="relative z-10 grid flex-1 gap-5 px-5 pb-5 pt-4 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(260px,22vw)] lg:gap-8 lg:pl-16 lg:pr-0">
-      <section className="mx-auto flex min-w-0 w-full max-w-[1440px] flex-col justify-center py-3" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
+      <section className="relative z-10 mx-auto flex min-w-0 w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-3 md:px-12 lg:px-16" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
         <div className="text-center" aria-live="polite">
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
           <p className="mt-1 text-sm text-[#69715f]">{hindi ? current.description : current.english}</p>
@@ -163,17 +162,17 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-24 shrink-0" />
       </section>
-      <aside aria-labelledby="panchang-title" style={{ borderColor: theme.glow, '--panchang-tint': theme.glow, '--panchang-wash': theme.wash } as CSSProperties} className="flex min-w-0 select-none flex-col justify-between gap-4 rounded-[24px] border bg-[var(--theme-surface)] p-4 text-sm lg:rounded-r-none lg:border-r-0 lg:p-5">
+      <aside aria-labelledby="panchang-title" style={{ borderColor: theme.glow, '--panchang-tint': theme.glow, '--panchang-wash': theme.wash } as CSSProperties} className="relative z-10 grid w-full shrink-0 select-none items-center gap-4 border-t bg-[var(--theme-surface)] px-5 py-4 text-sm sm:grid-cols-2 md:px-12 lg:grid-cols-[1.1fr_0.85fr_1fr_1.6fr] lg:gap-5 lg:px-10 xl:px-16">
         <div>
           <h2 id="panchang-title" className="inline-block rounded-full bg-[var(--panchang-tint)] px-3 py-1 font-semibold text-[var(--theme-accent)]">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
-          <p className="mt-3 text-2xl font-semibold text-[var(--theme-accent)]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
+          <p className="mt-1.5 text-xl font-semibold text-[var(--theme-accent)]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
           <p className="text-[#56634f]">{hindi ? '7 दिस॰, रात्रि 2:22 तक' : 'Until 2:22 AM, 7 Dec'}</p>
         </div>
-        <div className="grid grid-cols-2 gap-2 border-y border-[var(--panchang-tint)] py-3">
+        <div className="grid grid-cols-2 gap-2 border-[var(--panchang-tint)] lg:border-l lg:pl-4">
           <div><span className="block text-[#56634f]">{hindi ? 'सूर्योदय' : 'Sunrise'}</span><strong>{hindi ? 'प्रातः 6:59' : '6:59 AM'}</strong></div>
           <div><span className="block text-[#56634f]">{hindi ? 'सूर्यास्त' : 'Sunset'}</span><strong>{hindi ? 'सायं 5:24' : '5:24 PM'}</strong></div>
         </div>
-        <dl className="grid grid-cols-2 gap-x-2 gap-y-3">
+        <dl className="grid grid-cols-2 gap-2 border-[var(--panchang-tint)] lg:border-l lg:pl-4">
           {[
             ['वार', 'रविवार', '', 'Weekday', 'Sunday', ''],
             ['नक्षत्र', 'स्वाति', 'दोपहर 1:38 तक', 'Nakshatra', 'Swati', 'Until 1:38 PM'],
@@ -182,13 +181,11 @@ export default function App() {
             <dd><strong className="block">{hindi ? value : enValue}</strong><span className="text-[#56634f]">{hindi ? end : enEnd}</span></dd>
           </div>)}
         </dl>
-        <dl className="grid gap-2">
+        <dl className="grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-[var(--panchang-tint)] p-2.5"><dt className="font-semibold">{hindi ? 'अभिजीत मुहूर्त · शुभ' : 'Abhijit Muhurat · Auspicious'}</dt><dd>{hindi ? '11:51 प्रातः – 12:32 दोपहर' : '11:51 AM – 12:32 PM'}</dd></div>
           <div className="rounded-xl bg-[var(--panchang-wash)] p-2.5"><dt className="font-semibold">{hindi ? 'राहु काल · अशुभ' : 'Rahu Kaal · Inauspicious'}</dt><dd>{hindi ? '4:06 – 5:24 सायं' : '4:06 – 5:24 PM'}</dd></div>
         </dl>
-        <p className="text-[#56634f]">{hindi ? 'संदर्भ नमूना · समय स्थान पर निर्भर करते हैं।' : 'Reference snapshot · Timings vary by location.'}</p>
       </aside>
-      </div>
 
       {dialog === 'settings' && <Dialog title={hindi ? 'अपने हिसाब से बनाएँ' : 'Make yourself at home'} close={close}>
         <div role="tablist" aria-label={hindi ? 'सेटिंग्स के विकल्प' : 'Settings categories'} className="mb-5 grid grid-cols-2 gap-2 rounded-2xl bg-[#e8ebdf] p-1.5">
