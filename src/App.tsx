@@ -139,7 +139,7 @@ export default function App() {
         <button ref={settings} onClick={() => setDialog('settings')} aria-label={hindi ? 'सेटिंग्स' : 'Settings'} className="flex min-h-11 items-center gap-3 justify-self-end rounded-full border border-[#dce0d2] px-3 transition-colors hover:bg-[#e6ebdd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536b4b] md:min-h-14 md:px-5"><Icon name="settings" className="h-5 w-5" /><span className="hidden text-sm font-medium sm:block">{hindi ? 'सेटिंग्स' : 'Settings'}</span></button>
       </header>
 
-      <div className="relative z-10 grid flex-1 gap-5 px-5 pb-5 pt-4 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(260px,22vw)] lg:gap-8 lg:px-16">
+      <div className="relative z-10 grid flex-1 gap-5 px-5 pb-5 pt-4 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(260px,22vw)] lg:gap-8 lg:pl-16 lg:pr-0">
       <section className="mx-auto flex min-w-0 w-full max-w-[1440px] flex-col justify-center py-3" aria-label={hindi ? 'आपके ऐप्स' : 'Your apps'}>
         <div className="text-center" aria-live="polite">
           <h1 className={`${large ? 'text-4xl' : 'text-3xl'} font-medium leading-relaxed`}>{hindi ? current.name : current.en}</h1>
@@ -163,7 +163,7 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-24 shrink-0" />
       </section>
-      <aside aria-labelledby="panchang-title" className="flex min-w-0 select-none flex-col justify-between gap-4 rounded-[24px] border border-[#934429] bg-[#6b210f] p-4 text-sm text-[#fff0e5] lg:p-5">
+      <aside aria-labelledby="panchang-title" className="flex min-w-0 select-none flex-col justify-between gap-4 rounded-[24px] border border-[#934429] bg-[#6b210f] p-4 text-sm text-[#fff0e5] lg:rounded-r-none lg:border-r-0 lg:p-5">
         <div>
           <h2 id="panchang-title" className="font-semibold text-[#f5cbb3]">{hindi ? 'हिन्दू पंचांग · तिथि' : 'Hindu Panchang · Tithi'}</h2>
           <p className="mt-2 text-2xl font-semibold text-[#ffbd62]">{hindi ? 'कृष्ण त्रयोदशी' : 'Krishna Trayodashi'}</p>
